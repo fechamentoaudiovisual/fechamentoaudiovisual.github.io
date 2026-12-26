@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1f2a44">
+<!-- data-app: vai também para a página do sistema, que substitui esta. É o que permite pôr o site na Tela de Início e receber avisos -->
+<meta data-app name="theme-color" content="#1f2a44">
+<link data-app rel="manifest" href="manifest.webmanifest">
+<link data-app rel="icon" href="icone-192.png">
+<link data-app rel="apple-touch-icon" href="icone-180.png">
 <title>Fechamento Audiovisual</title>
 <style>
   html, body { margin: 0; height: 100%; background: #f6f3ee; color: #1d2420;
@@ -41,6 +45,8 @@
       var abre = '<scr' + 'ipt>', fecha = '</scr' + 'ipt>';
       if (html.indexOf(abre) < 0) throw new Error('conteúdo inesperado');
       html = html.replace(abre, abre + 'window.FECHA_API=' + JSON.stringify(API) + ';' + fecha + abre);
+      var app = Array.prototype.map.call(document.querySelectorAll('[data-app]'), function (el) { return el.outerHTML; }).join('');
+      html = html.replace('<head>', '<head>' + app);
       document.open();
       document.write(html);
       document.close();
